@@ -28,6 +28,13 @@ ln -s /Applications "${STAGING}/Applications"
 # captured .DS_Store; recapture with Tools/capture_dmg_layout.sh. Driving Finder at release
 # time is too unreliable to sit in a release path.
 [ -f "Resources/dmg/DS_Store" ] && cp "Resources/dmg/DS_Store" "${STAGING}/.DS_Store"
+# The background picture (Tools/make_dmg_background.swift) only shows on an HFS+ volume —
+# Finder ignores it on APFS — and the fixture finds it at /.background/background.tiff on
+# a volume named like this one, so keep -fs HFS+, the volume name and that path together.
+if [ -f "Resources/dmg/background.tiff" ]; then
+  mkdir "${STAGING}/.background"
+  cp "Resources/dmg/background.tiff" "${STAGING}/.background/background.tiff"
+fi
 
 echo "Creating ${DMG_PATH}..."
 rm -f "${DMG_PATH}"
