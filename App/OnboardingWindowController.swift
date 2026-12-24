@@ -30,6 +30,7 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
             self.window = window
         }
         model.watchPermissions(true)
+        AppPresence.willShowWindow()
         window?.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)

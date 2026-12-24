@@ -34,6 +34,11 @@ struct GeneralTab: View {
                 Text("Where BatteryLens appears").font(.callout.weight(.medium))
                 Toggle("Show in menu bar", isOn: $presence.showInMenuBar)
                 Toggle("Show in Dock", isOn: $presence.showInDock)
+                if !presence.showInDock {
+                    Text(AppPresence.dockNote)
+                        .font(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 Toggle("Put in ToolHUD’s menu while ToolHUD is running", isOn: $hub.foldIntoToolHUD)
                     .help("ToolHUD shows this menu as a submenu of its own, and BatteryLens’s icon leaves the menu bar until ToolHUD quits.")
                 if !presence.showInDock && !presence.showInMenuBar {

@@ -39,6 +39,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         fit(tabState.tab, animate: false)
         if window?.isVisible == false { window?.center() }
         // On macOS 27 an accessory app is only activated once it has a window on screen.
+        AppPresence.willShowWindow()
         window?.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
